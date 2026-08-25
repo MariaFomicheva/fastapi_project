@@ -2,22 +2,36 @@ from fastapi import APIRouter, status, HTTPException
 
 from schemas.classes import Post
 
+from typing import List
 
 router = APIRouter()
+posts = []
 
 
-@router.get("/hello_world", status_code=status.HTTP_200_OK)
-async def get_hello_world() -> dict:
-    response = {"text": "Hello, World!"}
-
-    return response
+@router.get("/", status_code=status.HTTP_200_OK, response_model=List[Post])
+async def get_posts():
+    return posts
 
 
-@router.post("/test_json", status_code=status.HTTP_201_CREATED)
-async def test_json(post: Post) -> dict:
-    response = {
-        "post_text": post.text,
-        "author_name": post.author.login
-    }
+@router.post("/", status_code=status.HTTP_201_CREATED, response_model=Post)
+async def create_post(post: Post):
+    posts.append(post)
+    return post
 
-    return response
+
+@router.put("/{id}", status_code=status.HTTP_200_OK, response_model=Post)
+async def update_post(id: int, updated_post: Post):
+    for post in enumerate(posts):
+        if id == post[0]:
+            posts[post[0]] = updated_post
+            return updated_post
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
+
+
+@router.delete("/{id}", status_code=status.HTTP_200_OK, response_model=Post)
+async def delete_post(id: int):
+   for post in enumerate(posts):
+       if id == post[0]:
+           posts.pop(post[0])
+           return {"message": "successfully deleted"}
+   raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
