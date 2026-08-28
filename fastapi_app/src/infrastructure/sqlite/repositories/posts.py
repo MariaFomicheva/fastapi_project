@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from infrastructure.sqlite.models.post import Post
 
 
-class UserRepository:
+class PostRepository:
     def __init__(self):
         self._model: Type[Post] = Post
 

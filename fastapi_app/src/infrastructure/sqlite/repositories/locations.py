@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from infrastructure.sqlite.models.location import Location
 
 
-class UserRepository:
+class LocationRepository:
     def __init__(self):
         self._model: Type[Location] = Location
 

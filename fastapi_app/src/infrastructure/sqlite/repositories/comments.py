@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from infrastructure.sqlite.models.comment import Comment
 
 
-class UserRepository:
+class CommentRepository:
     def __init__(self):
         self._model: Type[Comment] = Comment
 
