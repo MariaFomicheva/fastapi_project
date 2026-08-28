@@ -15,7 +15,7 @@ class Category(BaseModel):
     is_published: bool
 
 class User(BaseModel):
-    login: str
+    username: str
     password: SecretStr
     first_name: str
     last_name: str
