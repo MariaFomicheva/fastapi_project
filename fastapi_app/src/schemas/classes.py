@@ -1,4 +1,4 @@
-from pydantic import BaseModel, SecretStr, Field
+from pydantic import BaseModel, SecretStr, Field, ConfigDict
 from datetime import datetime
 
 from pydantic.v1 import EmailStr
@@ -7,19 +7,22 @@ class Location(BaseModel):
     name: str
     is_published: bool
     created_at: datetime
+    model_config = ConfigDict(from_attributes=True)
 
 class Category(BaseModel):
     name: str
     description: str
     created_at: datetime
     is_published: bool
+    model_config = ConfigDict(from_attributes=True)
 
 class User(BaseModel):
     username: str
-    password: SecretStr
+    password: str
     first_name: str
     last_name: str
     email: str
+    model_config = ConfigDict(from_attributes=True)
 
 class Post(BaseModel):
     author: User
@@ -32,12 +35,14 @@ class Post(BaseModel):
     image: None
     pub_date: datetime
     is_published: bool
+    model_config = ConfigDict(from_attributes=True)
 
-class Comments(BaseModel):
+class Comment(BaseModel):
     author: User
     text: str
     created_at: datetime
     id: int
     post: Post
+    model_config = ConfigDict(from_attributes=True)
 
 

@@ -4,11 +4,13 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 
+SQLALCHEMY_DATABASE_URL = "sqlite:////Users/Maria/PycharmProjects/fastapi/db.sqlite3"
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
 class Database:
     def __init__(self):
-        self._db_url = "sqlite:////Users/Maria/PycharmProjects/fastapi/db.sqlite3"
-        self._engine = create_engine(self._db_url)
+        self._db_url = SQLALCHEMY_DATABASE_URL
+        self._engine = engine
 
     @contextmanager
     def session(self):
